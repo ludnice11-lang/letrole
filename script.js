@@ -985,13 +985,14 @@ function mostrarSopa() {
         misturadas = misturar(letras);
     }
 
-    // Letras soltas em cima (o arrastar vem na 4c)
+    // Letras soltas em cima. Cada uma pode ser arrastada
     let soltas = document.createElement("div");
     soltas.id = "letras-soltas";
     for (let letra of misturadas) {
         let peca = document.createElement("div");
         peca.className = "letra-sopa";
         peca.textContent = letra;
+        peca.onpointerdown = comecarArrastar;
         soltas.appendChild(peca);
     }
     caixa.appendChild(soltas);
@@ -1006,3 +1007,78 @@ function mostrarSopa() {
     }
     caixa.appendChild(casinhas);
 }
+
+// Letra q tá sendo arrastada (null = nenhuma)
+let pecaArrastada = null;
+
+// Distância entre o dedo/mouse e o canto da letra, p/ ela ñ "pular"
+let distanciaX = 0;
+let distanciaY = 0;
+
+// Encostou o dedo/mouse numa letra: começa a arrastar
+function comecarArrastar(evento) {
+    // Ñ deixa o navegador selecionar texto
+    evento.preventDefault();
+
+    pecaArrastada = evento.currentTarget;
+
+    let canto = pecaArrastada.getBoundingClientRect();
+    distanciaX = evento.clientX - canto.left;
+    distanciaY = evento.clientY - canto.top;
+
+    // A classe "arrastando" solta a letra p/ ela seguir o dedo
+    pecaArrastada.classList.add("arrastando");
+    moverPeca(evento.clientX, evento.clientY);
+}
+
+// Põe a letra embaixo do dedo/mouse
+function moverPeca(x, y) {
+    pecaArrastada.style.left = (x - distanciaX) + "px";
+    pecaArrastada.style.top = (y - distanciaY) + "px";
+}
+
+// Mexeu o dedo/mouse: a letra vai junto
+function arrastar(evento) {
+    if (pecaArrastada === null) {
+        return;
+    }
+    moverPeca(evento.clientX, evento.clientY);
+}
+
+// Soltou: põe a letra na casinha vz q tá embaixo, ou volta p/ cima
+function soltar(evento) {
+    if (pecaArrastada === null) {
+        return;
+    }
+    let peca = pecaArrastada;
+    pecaArrastada = null;
+
+    // Esconde a letra um instante p/ ver o q tem embaixo dela
+    peca.style.visibility = "hidden";
+    let embaixo = document.elementFromPoint(evento.clientX, evento.clientY);
+    peca.style.visibility = "";
+
+    // Volta a letra ao normal
+    peca.classList.remove("arrastando");
+    peca.style.left = "";
+    peca.style.top = "";
+
+    // closest procura uma casinha no elemento ou em volta dele
+    let casinha = null;
+    if (embaixo !== null) {
+        casinha = embaixo.closest(".casinha");
+    }
+
+    if (casinha !== null && casinha.children.length === 0) {
+        // Casinha vz: a letra entra nela
+        casinha.appendChild(peca);
+    } else {
+        // Fora da casinha ou casinha ocupada: volta p/ cima
+        document.getElementById("letras-soltas").appendChild(peca);
+    }
+}
+
+// Ouve o dedo/mouse na pág toda
+document.addEventListener("pointermove", arrastar);
+document.addEventListener("pointerup", soltar);
+document.addEventListener("pointercancel", soltar);

@@ -133,9 +133,33 @@ button:hover {
     box-sizing: border-box;
 }
 
+/* Lugar das letras soltas: ñ some qdo fica vz, p/ as casinhas ñ pularem */
+#letras-soltas {
+    min-height: 40px;
+}
+
 /* Espaço entre as letras e as casinhas */
 #casinhas {
     margin-top: 15px;
+}
+
+/* Letra dentro da casinha: ocupa a casinha td */
+.casinha .letra-sopa {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 4px;
+}
+
+/* Letra sendo arrastada: solta na tela, por cima de td */
+.letra-sopa.arrastando {
+    position: fixed;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    z-index: 10;
+    opacity: 0.9;
+    cursor: grabbing;
 }
 
 /* Msg de acerto ou erro */
