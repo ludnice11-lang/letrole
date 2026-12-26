@@ -960,3 +960,49 @@ function terminarNivel3() {
         mostrarCaixaNome();
     }
 }
+
+// ---------- Nível 4 (sopa de letrinhas) ----------
+
+// Posição da palavra atual no nível 4
+let indice4 = 0;
+
+// Mostra as letras misturadas em cima e as casinhas vz embaixo
+function mostrarSopa() {
+    let item = palavrasSopa[indice4];
+
+    document.getElementById("animal").textContent = item.emoji;
+    document.getElementById("pergunta").textContent = "Arraste as letras para formar o nome:";
+    document.getElementById("mensagem").textContent = "";
+    document.getElementById("palavra").textContent = "";
+
+    let caixa = document.getElementById("opcoes");
+    caixa.textContent = "";
+
+    // Mistura as letras até ficar diferente da palavra certa
+    let letras = item.palavra.split("");
+    let misturadas = misturar(letras);
+    while (misturadas.join("") === item.palavra) {
+        misturadas = misturar(letras);
+    }
+
+    // Letras soltas em cima (o arrastar vem na 4c)
+    let soltas = document.createElement("div");
+    soltas.id = "letras-soltas";
+    for (let letra of misturadas) {
+        let peca = document.createElement("div");
+        peca.className = "letra-sopa";
+        peca.textContent = letra;
+        soltas.appendChild(peca);
+    }
+    caixa.appendChild(soltas);
+
+    // 1 casinha vz p/ cada letra da palavra
+    let casinhas = document.createElement("div");
+    casinhas.id = "casinhas";
+    for (let i = 0; i < item.palavra.length; i++) {
+        let casinha = document.createElement("div");
+        casinha.className = "casinha";
+        casinhas.appendChild(casinha);
+    }
+    caixa.appendChild(casinhas);
+}

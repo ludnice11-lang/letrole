@@ -97,6 +97,47 @@ button:hover {
     background-color: #c8e6c9;
 }
 
+/* Letras soltas do nível 4 */
+.letra-sopa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 3px;
+    background-color: #f39c12;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 8px;
+    /* Mãozinha de "pegar" */
+    cursor: grab;
+    /* Ñ deixa selecionar o texto nem rolar a pág ao arrastar c/ o dedo */
+    user-select: none;
+    touch-action: none;
+}
+
+/* Casinhas vz do nível 4 */
+.casinha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 3px;
+    border: 3px dashed #4caf50;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+    /* A borda conta na largura, p/ ficar do msm tamanho das letras */
+    box-sizing: border-box;
+}
+
+/* Espaço entre as letras e as casinhas */
+#casinhas {
+    margin-top: 15px;
+}
+
 /* Msg de acerto ou erro */
 #mensagem {
     font-size: 18px;
