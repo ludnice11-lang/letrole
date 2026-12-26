@@ -33,6 +33,26 @@ main {
     border-radius: 20px;
 }
 
+/* Rodapé c/ a assinatura: mesma largura do cartão, letra pequena */
+footer {
+    box-sizing: border-box;
+    width: calc(100% - 80px);
+    max-width: 420px;
+    /* Longe das bolinhas de baixo */
+    margin: 0 auto 40px;
+    padding: 8px;
+    /* Branco meio transparente p/ dar p/ ler em cima da floresta */
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    font-size: 13px;
+    color: #333;
+}
+
+/* Menos espaço entre as 2 linhas do rodapé */
+footer p {
+    margin: 2px;
+}
+
 /* Título */
 h1 {
     font-size: 26px;
