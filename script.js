@@ -326,19 +326,25 @@ function telaInicial() {
 
     // Convite p/ jogar
     document.getElementById("animal").textContent = "🔤";
-    document.getElementById("pergunta").textContent = "Vamos jogar? Clique em Iniciar!";
+    document.getElementById("pergunta").textContent = "Vamos jogar? Escolha um jogo:";
+    document.getElementById("mensagem").textContent = "";
 
-    // Regra p/ passar de nível
-    document.getElementById("mensagem").textContent = "Acerte mais do que errar para passar de nível!";
-
-    // Botão de iniciar
+    // Menu: 1 botão p/ cada jogo
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
+    criarBotaoMenu("Descubra a letra", iniciarJogo);
+    criarBotaoMenu("Descubra a palavra", iniciarNivel2);
+    criarBotaoMenu("Complete as frases", iniciarNivel3);
+    criarBotaoMenu("Sopa de letrinhas", iniciarNivel4);
+}
+
+// Cria 1 botão do menu c/ o nome do jogo e a função q começa ele
+function criarBotaoMenu(nome, comecar) {
     let botao = document.createElement("button");
-    botao.textContent = "Iniciar";
-    botao.className = "botao-recomecar";
-    botao.onclick = iniciarJogo;
-    caixa.appendChild(botao);
+    botao.textContent = nome;
+    botao.className = "botao-recomecar botao-menu";
+    botao.onclick = comecar;
+    document.getElementById("opcoes").appendChild(botao);
 }
 
 // Começa a partida
@@ -638,6 +644,8 @@ function iniciarNivel2() {
     erros = 0;
     atualizarPlacar();
 
+    tocarMusica();
+
     // Mistura a ordem dos animais do nível 2
     animais2 = misturar(animais2);
 
@@ -830,6 +838,8 @@ function iniciarNivel3() {
     erros = 0;
     atualizarPlacar();
 
+    tocarMusica();
+
     // Nível 3: 15 seg p/ ler a frase
     nivel = 3;
     tempoLimite = 15;
@@ -965,6 +975,24 @@ function terminarNivel3() {
 
 // Posição da palavra atual no nível 4
 let indice4 = 0;
+
+// Começa a sopa de letrinhas da 1ª palavra
+function iniciarNivel4() {
+    nivel = 4;
+
+    // Zera o placar
+    pontos = 0;
+    erros = 0;
+    atualizarPlacar();
+
+    tocarMusica();
+
+    // Mistura a ordem das palavras
+    palavrasSopa = misturar(palavrasSopa);
+
+    indice4 = 0;
+    mostrarSopa();
+}
 
 // Mostra as letras misturadas em cima e as casinhas vz embaixo
 function mostrarSopa() {

@@ -212,6 +212,13 @@ button:hover {
     font-size: 16px;
 }
 
+/* Botões do menu: 1 embaixo do outro, todos do msm tamanho */
+.botao-menu {
+    display: block;
+    width: 220px;
+    margin: 8px auto;
+}
+
 /* Campo do nome */
 #nome-jogador {
     font-size: 16px;
