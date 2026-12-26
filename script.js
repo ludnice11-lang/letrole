@@ -970,6 +970,9 @@ let indice4 = 0;
 function mostrarSopa() {
     let item = palavrasSopa[indice4];
 
+    // Palavra nova: libera os cliques
+    podeResponder = true;
+
     document.getElementById("animal").textContent = item.emoji;
     document.getElementById("pergunta").textContent = "Arraste as letras para formar o nome:";
     document.getElementById("mensagem").textContent = "";
@@ -1006,6 +1009,70 @@ function mostrarSopa() {
         casinhas.appendChild(casinha);
     }
     caixa.appendChild(casinhas);
+
+    // Botão OK embaixo das casinhas
+    let botaoOk = document.createElement("button");
+    botaoOk.textContent = "OK";
+    botaoOk.className = "botao-recomecar";
+    botaoOk.onclick = conferirSopa;
+    caixa.appendChild(botaoOk);
+}
+
+// Confere a palavra das casinhas qdo clica em OK
+function conferirSopa() {
+    // Já respondeu: ignora
+    if (podeResponder === false) {
+        return;
+    }
+
+    let item = palavrasSopa[indice4];
+
+    // Junta as letras das casinhas, da esquerda p/ a direita
+    let montada = "";
+    for (let casinha of document.querySelectorAll(".casinha")) {
+        // Casinha vz: avisa e para aqui
+        if (casinha.children.length === 0) {
+            document.getElementById("mensagem").textContent = "Ainda falta letra!";
+            return;
+        }
+        montada = montada + casinha.textContent;
+    }
+
+    // Só 1 chance: bloqueia os cliques
+    podeResponder = false;
+
+    if (montada === item.palavra) {
+        // Acertou: +1 ponto
+        pontos = pontos + 1;
+        document.getElementById("mensagem").textContent = item.palavra + " - Muito bem!";
+    } else {
+        // Errou: +1 erro e mostra a palavra certa
+        erros = erros + 1;
+        document.getElementById("mensagem").textContent = "O certo é " + item.palavra;
+    }
+
+    // Atualiza o placar e espera 2 seg
+    atualizarPlacar();
+    esperaProximo = setTimeout(proximaSopa, 2000);
+}
+
+// Vai p/ a próxima palavra ou termina o nível 4
+function proximaSopa() {
+    indice4 = indice4 + 1;
+
+    if (indice4 < palavrasSopa.length) {
+        mostrarSopa();
+    } else {
+        terminarNivel4();
+    }
+}
+
+// Fim do nível 4 (a tela final completa vem na 4f)
+function terminarNivel4() {
+    document.getElementById("opcoes").textContent = "";
+    document.getElementById("animal").textContent = "🏆";
+    document.getElementById("pergunta").textContent = "Fim do nível 4!";
+    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
 }
 
 // Letra q tá sendo arrastada (null = nenhuma)
@@ -1019,6 +1086,11 @@ let distanciaY = 0;
 function comecarArrastar(evento) {
     // Ñ deixa o navegador selecionar texto
     evento.preventDefault();
+
+    // Já respondeu: ñ deixa mexer
+    if (podeResponder === false) {
+        return;
+    }
 
     pecaArrastada = evento.currentTarget;
 
