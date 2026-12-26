@@ -257,37 +257,35 @@ function proximaPergunta() {
     }
 }
 
-// Tela final
+// Fim do Descubra a letra
 function terminarJogo() {
-    // Acabou: esconde o botão de pausar e limpa o tempo
+    terminarPartida(iniciarJogo);
+}
+
+// Tela final, igual p/ os 4 jogos. Recebe a função q começa o jogo de novo
+function terminarPartida(jogarDeNovo) {
+    // Acabou: para o tempo, esconde o pausar e limpa o q sobrou
+    clearInterval(cronometro);
     jogando = false;
+    emPausa = false;
     document.getElementById("botao-pausar").hidden = true;
     document.getElementById("tempo").textContent = "";
+    document.getElementById("palavra").textContent = "";
 
-    let caixa = document.getElementById("opcoes");
-    caixa.textContent = "";
-    let botao = document.createElement("button");
-    botao.className = "botao-recomecar";
-
-    // Msg e botão de acordo c/ o resultado
+    // Msg de acordo c/ o resultado
     if (pontos > erros) {
-        // + acertos q erros: passou p/ o nível 2
         document.getElementById("animal").textContent = "🏆";
-        document.getElementById("pergunta").textContent = "Parabéns, você passou para o nível 2!";
-        botao.textContent = "Ir para o nível 2";
-        botao.onclick = iniciarNivel2;
+        document.getElementById("pergunta").textContent = "Parabéns, você conseguiu!";
     } else {
-        // + erros ou empate: joga o nível 1 de novo
         document.getElementById("animal").textContent = "💪";
-        document.getElementById("pergunta").textContent = "Você está quase lá! Acerte mais do que errar para ir ao nível 2.";
-        botao.textContent = "Tentar de novo";
-        botao.onclick = recomecar;
-
-        // Acabou o jogo: mostra o ranking
-        mostrarRanking();
+        document.getElementById("pergunta").textContent = "Você está quase lá! Vamos tentar de novo?";
     }
     document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
-    caixa.appendChild(botao);
+
+    // Botões p/ jogar de novo ou escolher outro jogo
+    document.getElementById("opcoes").textContent = "";
+    criarBotaoMenu("Jogar de novo", jogarDeNovo);
+    criarBotaoMenu("Voltar ao menu", telaInicial);
 }
 
 // Volta o jogo p/ o início
@@ -354,6 +352,12 @@ function iniciarJogo() {
     // Nível 1: 10 seg p/ cada animal
     nivel = 1;
     tempoLimite = 10;
+
+    // Começa do 1º animal c/ o placar zerado
+    indice = 0;
+    pontos = 0;
+    erros = 0;
+    atualizarPlacar();
 
     // Toca a música (o navegador só deixa dps de um clique, por isso fica aqui)
     tocarMusica();
@@ -789,35 +793,9 @@ function proximaForca() {
     }
 }
 
-// Fim do nível 2: passa p/ o nível 3 ou acaba o jogo
+// Fim do Descubra a palavra
 function terminarNivel2() {
-    document.getElementById("palavra").textContent = "";
-
-    let caixa = document.getElementById("opcoes");
-    caixa.textContent = "";
-    let botao = document.createElement("button");
-    botao.className = "botao-recomecar";
-
-    if (pontos > erros) {
-        // + acertos q erros: passou p/ o nível 3
-        document.getElementById("animal").textContent = "🏆";
-        document.getElementById("pergunta").textContent = "Parabéns, você passou para o nível 3!";
-        document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
-        botao.textContent = "Ir para o nível 3";
-        botao.onclick = iniciarNivel3;
-    } else {
-        // + erros ou empate: acaba o jogo
-        document.getElementById("animal").textContent = "💪";
-        document.getElementById("pergunta").textContent = "Você está quase lá! Acerte mais do que errar para ir ao nível 3.";
-        let total = pontosNivel1 + pontos;
-        document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontos + " | Total: " + total;
-        botao.textContent = "Jogar de novo";
-        botao.onclick = recomecar;
-
-        // Acabou o jogo: mostra o ranking
-        mostrarRanking();
-    }
-    caixa.appendChild(botao);
+    terminarPartida(iniciarNivel2);
 }
 
 // ---------- Nível 3 (frases) ----------
@@ -933,42 +911,9 @@ function proximaFrase() {
     }
 }
 
-// Tela final do jogo
+// Fim do Complete as frases
 function terminarNivel3() {
-    // Acabou: esconde o pausar e limpa o tempo
-    jogando = false;
-    document.getElementById("botao-pausar").hidden = true;
-    document.getElementById("tempo").textContent = "";
-    document.getElementById("palavra").textContent = "";
-
-    // Msg de acordo c/ o resultado do nível 3
-    if (pontos > erros) {
-        document.getElementById("animal").textContent = "🏆";
-        document.getElementById("pergunta").textContent = "Parabéns, você terminou o jogo!";
-    } else {
-        document.getElementById("animal").textContent = "💪";
-        document.getElementById("pergunta").textContent = "Você chegou ao fim! Vamos tentar de novo?";
-    }
-
-    // Pontos de cada nível e o total
-    let total = pontosNivel1 + pontosNivel2 + pontos;
-    document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontosNivel2 + " | Nível 3: " + pontos + " | Total: " + total;
-
-    // Botão p/ jogar td de novo
-    let caixa = document.getElementById("opcoes");
-    caixa.textContent = "";
-    let botao = document.createElement("button");
-    botao.textContent = "Jogar de novo";
-    botao.className = "botao-recomecar";
-    botao.onclick = recomecar;
-    caixa.appendChild(botao);
-
-    mostrarRanking();
-
-    // Quem acertou + q errou no nível 3 pode salvar o nome
-    if (pontos > erros) {
-        mostrarCaixaNome();
-    }
+    terminarPartida(iniciarNivel3);
 }
 
 // ---------- Nível 4 (sopa de letrinhas) ----------
@@ -1108,12 +1053,9 @@ function proximaSopa() {
     }
 }
 
-// Fim do nível 4 (a tela final completa vem na 4f)
+// Fim da Sopa de letrinhas
 function terminarNivel4() {
-    document.getElementById("opcoes").textContent = "";
-    document.getElementById("animal").textContent = "🏆";
-    document.getElementById("pergunta").textContent = "Fim do nível 4!";
-    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
+    terminarPartida(iniciarNivel4);
 }
 
 // Letra q tá sendo arrastada (null = nenhuma)
