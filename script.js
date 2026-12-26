@@ -1042,18 +1042,31 @@ function conferirSopa() {
     podeResponder = false;
 
     if (montada === item.palavra) {
-        // Acertou: +1 ponto
+        // Acertou: +1 ponto e o macaquinho comemora
         pontos = pontos + 1;
         document.getElementById("mensagem").textContent = item.palavra + " - Muito bem!";
+        mostrarMacaco("macaco-festa");
     } else {
-        // Errou: +1 erro e mostra a palavra certa
+        // Errou: +1 erro, mostra a palavra certa e o macaquinho diz "não"
         erros = erros + 1;
         document.getElementById("mensagem").textContent = "O certo é " + item.palavra;
+        mostrarMacaco("macaco-nao");
     }
 
     // Atualiza o placar e espera 2 seg
     atualizarPlacar();
     esperaProximo = setTimeout(proximaSopa, 2000);
+}
+
+// Troca o desenho pelo macaquinho c/ a animação escolhida
+function mostrarMacaco(animacao) {
+    let area = document.getElementById("animal");
+    area.textContent = "";
+
+    let macaco = document.createElement("span");
+    macaco.textContent = "🐒";
+    macaco.className = "macaco " + animacao;
+    area.appendChild(macaco);
 }
 
 // Vai p/ a próxima palavra ou termina o nível 4
