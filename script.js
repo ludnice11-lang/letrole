@@ -54,7 +54,7 @@ let frases = [
       opcoes: [{ emoji: "📖", nome: "LIVRO" }, { emoji: "🥕", nome: "CENOURA" }, { emoji: "🐟", nome: "PEIXE" }] }
 ];
 
-// Nível 4 (sopa de letrinhas). As letras são misturadas na hora do jogo
+// Nível 4 (sopa de letrinhas): animais e outras coisas. As letras são misturadas na hora do jogo
 let palavrasSopa = [
     { emoji: "🐱", palavra: "GATO" },
     { emoji: "🦆", palavra: "PATO" },
@@ -65,7 +65,20 @@ let palavrasSopa = [
     { emoji: "🦓", palavra: "ZEBRA" },
     { emoji: "🐰", palavra: "COELHO" },
     { emoji: "🐴", palavra: "CAVALO" },
-    { emoji: "🐑", palavra: "OVELHA" }
+    { emoji: "🐑", palavra: "OVELHA" },
+    { emoji: "🌸", palavra: "FLOR" },
+    { emoji: "🎲", palavra: "DADO" },
+    { emoji: "⚽", palavra: "BOLA" },
+    { emoji: "🛏️", palavra: "CAMA" },
+    { emoji: "🏠", palavra: "CASA" },
+    { emoji: "🪢", palavra: "CORDA" },
+    { emoji: "📖", palavra: "LIVRO" },
+    { emoji: "☀️", palavra: "SOL" },
+    { emoji: "🌹", palavra: "ROSA" },
+    { emoji: "🚗", palavra: "CARRO" },
+    { emoji: "🎵", palavra: "MÚSICA" },
+    { emoji: "🪆", palavra: "BONECA" },
+    { emoji: "🌳", palavra: "ÁRVORE" }
 ];
 
 // Posição do animal atual (começa no 0)
