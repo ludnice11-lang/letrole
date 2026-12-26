@@ -162,34 +162,6 @@ button:hover {
     cursor: grabbing;
 }
 
-/* Macaquinho do nível 4 (inline-block deixa ele girar e pular) */
-.macaco {
-    display: inline-block;
-}
-
-/* Errou: balança a cabeça 4x */
-.macaco-nao {
-    animation: balancarNao 0.4s ease-in-out 4;
-}
-
-/* Acertou: pula 3x */
-.macaco-festa {
-    animation: pularFesta 0.5s ease-in-out 3;
-}
-
-/* Gira p/ um lado e p/ o outro, como quem diz "não" */
-@keyframes balancarNao {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-20deg); }
-    75% { transform: rotate(20deg); }
-}
-
-/* Sobe e cresce um pouco, depois volta */
-@keyframes pularFesta {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-25px) scale(1.2); }
-}
-
 /* Msg de acerto ou erro */
 #mensagem {
     font-size: 18px;
