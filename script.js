@@ -1162,6 +1162,8 @@ function mostrarCruzadinha() {
             } else if (quadrado.className === "quadrado") {
                 // As outras: casinha vz (se ainda ñ for de outra fruta)
                 quadrado.className = "quadrado casinha";
+                // Guarda escondida a letra certa dessa casinha
+                quadrado.dataset.letra = item.palavra[i];
             }
 
             // Vai p/ o próximo quadrado: p/ a direita ou p/ baixo
@@ -1174,6 +1176,32 @@ function mostrarCruzadinha() {
     }
 
     caixa.appendChild(grade);
+
+    // Junta a letra certa de cada casinha vz
+    let letras = [];
+    for (let casinha of grade.querySelectorAll(".casinha")) {
+        letras.push(casinha.dataset.letra);
+    }
+
+    // Letrinhas misturadas embaixo, p/ pescar e arrastar
+    let soltas = document.createElement("div");
+    soltas.id = "letras-soltas";
+    soltas.className = "letras-cruzadinha";
+
+    // Cores das letrinhas, uma dps da outra
+    let cores = ["#e74c3c", "#e91e63", "#8e44ad", "#3498db", "#27ae60", "#f39c12"];
+
+    let misturadas = misturar(letras);
+    for (let i = 0; i < misturadas.length; i++) {
+        let peca = document.createElement("div");
+        peca.className = "letra-sopa";
+        peca.textContent = misturadas[i];
+        // % 6 faz a cor voltar p/ a 1ª dps da 6ª
+        peca.style.backgroundColor = cores[i % 6];
+        peca.onpointerdown = comecarArrastar;
+        soltas.appendChild(peca);
+    }
+    caixa.appendChild(soltas);
 }
 
 // Letra q tá sendo arrastada (null = nenhuma)

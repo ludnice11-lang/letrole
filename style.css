@@ -224,6 +224,22 @@ button:hover {
     font-size: 18px;
 }
 
+/* Letrinha dentro da casinha da cruzadinha: letra menor p/ caber */
+#cruzadinha .letra-sopa {
+    font-size: 16px;
+}
+
+/* Letrinhas embaixo da cruzadinha: um pouco menores q as da sopa */
+.letras-cruzadinha {
+    margin-top: 15px;
+}
+
+.letras-cruzadinha .letra-sopa {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+}
+
 /* Msg de acerto ou erro */
 #mensagem {
     font-size: 18px;
