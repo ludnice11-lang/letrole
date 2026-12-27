@@ -78,7 +78,8 @@ let palavrasSopa = [
     { emoji: "🚗", palavra: "CARRO" },
     { emoji: "🎵", palavra: "MÚSICA" },
     { emoji: "🪆", palavra: "BONECA" },
-    { emoji: "🌳", palavra: "ÁRVORE" }
+    { emoji: "🌳", palavra: "ÁRVORE" },
+    { emoji: "👸", palavra: "LORENA" }
 ];
 
 // Posição do animal atual (começa no 0)
