@@ -282,6 +282,8 @@ function terminarPartida(jogarDeNovo) {
     jogando = false;
     emPausa = false;
     document.getElementById("botao-pausar").hidden = true;
+    // Esconde o voltar, pq a tela final já tem o dela
+    document.getElementById("botao-voltar").hidden = true;
     document.getElementById("tempo").textContent = "";
     document.getElementById("palavra").textContent = "";
 
@@ -334,6 +336,7 @@ function telaInicial() {
     document.getElementById("caixa-nome").textContent = "";
     document.getElementById("ranking").textContent = "";
     document.getElementById("botao-pausar").hidden = true;
+    document.getElementById("botao-voltar").hidden = true;
 
     // Convite p/ jogar
     document.getElementById("animal").textContent = "🔤";
@@ -374,6 +377,9 @@ function iniciarJogo() {
 
     // Toca a música (o navegador só deixa dps de um clique, por isso fica aqui)
     tocarMusica();
+
+    // Mostra o botão de voltar ao menu
+    document.getElementById("botao-voltar").hidden = false;
 
     // Mistura a ordem dos animais a cada partida
     animais = misturar(animais);
@@ -428,6 +434,9 @@ function atualizarPlacar() {
 
 // Liga o botão de pausar
 document.getElementById("botao-pausar").onclick = alternarPausa;
+
+// Liga o botão de voltar: vai direto p/ o menu
+document.getElementById("botao-voltar").onclick = telaInicial;
 
 // Abre o st na tela inicial
 telaInicial();
@@ -663,6 +672,9 @@ function iniciarNivel2() {
 
     tocarMusica();
 
+    // Mostra o botão de voltar ao menu
+    document.getElementById("botao-voltar").hidden = false;
+
     // Mistura a ordem dos animais do nível 2
     animais2 = misturar(animais2);
 
@@ -831,6 +843,9 @@ function iniciarNivel3() {
 
     tocarMusica();
 
+    // Mostra o botão de voltar ao menu
+    document.getElementById("botao-voltar").hidden = false;
+
     // Nível 3: 15 seg p/ ler a frase
     nivel = 3;
     tempoLimite = 15;
@@ -944,6 +959,9 @@ function iniciarNivel4() {
     atualizarPlacar();
 
     tocarMusica();
+
+    // Mostra o botão de voltar ao menu
+    document.getElementById("botao-voltar").hidden = false;
 
     // Mistura a ordem das palavras
     palavrasSopa = misturar(palavrasSopa);
