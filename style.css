@@ -224,6 +224,12 @@ button:hover {
     font-size: 18px;
 }
 
+/* Casinha onde a letra tava errada: fica vermelha até conferir de novo */
+#cruzadinha .casinha-errada {
+    border-color: #e74c3c;
+    background-color: #fdecea;
+}
+
 /* Letrinha dentro da casinha da cruzadinha: letra menor p/ caber */
 #cruzadinha .letra-sopa {
     font-size: 16px;

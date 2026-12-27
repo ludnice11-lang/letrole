@@ -1202,6 +1202,70 @@ function mostrarCruzadinha() {
         soltas.appendChild(peca);
     }
     caixa.appendChild(soltas);
+
+    // Botão OK embaixo das letrinhas
+    let botaoOk = document.createElement("button");
+    botaoOk.textContent = "OK";
+    botaoOk.className = "botao-recomecar";
+    botaoOk.onclick = conferirCruzadinha;
+    caixa.appendChild(botaoOk);
+}
+
+// Confere a cruzadinha qdo clica em OK
+function conferirCruzadinha() {
+    // Já terminou: ignora
+    if (podeResponder === false) {
+        return;
+    }
+
+    let casinhas = document.querySelectorAll("#cruzadinha .casinha");
+
+    // Alguma casinha vz: avisa e para aqui
+    for (let casinha of casinhas) {
+        if (casinha.children.length === 0) {
+            document.getElementById("mensagem").textContent = "Ainda falta letra!";
+            return;
+        }
+    }
+
+    // Olha letra por letra
+    let errou = false;
+    for (let casinha of casinhas) {
+        // Tira o vermelho da vz anterior antes de conferir de novo
+        casinha.classList.remove("casinha-errada");
+
+        let peca = casinha.firstElementChild;
+
+        if (peca.textContent === casinha.dataset.letra) {
+            // Certa: fica verde e presa (ñ dá + p/ arrastar)
+            peca.style.backgroundColor = "#27ae60";
+            peca.onpointerdown = null;
+        } else {
+            // Errada: volta p/ baixo e a casinha fica vermelha
+            document.getElementById("letras-soltas").appendChild(peca);
+            casinha.classList.add("casinha-errada");
+            errou = true;
+        }
+    }
+
+    if (errou === true) {
+        // Errou alguma: +1 erro e tenta de novo
+        erros = erros + 1;
+        atualizarPlacar();
+        document.getElementById("mensagem").textContent = "Ops! Tente de novo nos quadrados vermelhos.";
+    } else {
+        // Td certo: 1 ponto p/ cada fruta e acaba o jogo
+        podeResponder = false;
+        pontos = palavrasCruzadinha.length;
+        atualizarPlacar();
+        document.getElementById("mensagem").textContent = "Muito bem! Você completou a cruzadinha!";
+        esperaProximo = setTimeout(terminarNivel5, 2000);
+    }
+}
+
+// Fim da cruzadinha
+function terminarNivel5() {
+    terminarPartida(iniciarNivel5);
 }
 
 // Letra q tá sendo arrastada (null = nenhuma)
