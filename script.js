@@ -82,6 +82,18 @@ let palavrasSopa = [
     { emoji: "👸", palavra: "LORENA" }
 ];
 
+// Nível 5 (cruzadinha de frutas). A grade tem 10 linhas e 9 colunas
+// linha e coluna: onde fica a 1ª letra (contando do 0)
+// direcao: "direita" (deitada) ou "baixo" (em pé). cor: cor da 1ª letra
+let palavrasCruzadinha = [
+    { emoji: "🍉", palavra: "MELANCIA", linha: 3, coluna: 1, direcao: "direita", cor: "#e74c3c" },
+    { emoji: "🍓", palavra: "MORANGO", linha: 3, coluna: 1, direcao: "baixo", cor: "#e91e63" },
+    { emoji: "🍌", palavra: "BANANA", linha: 2, coluna: 4, direcao: "baixo", cor: "#f1c40f" },
+    { emoji: "🥥", palavra: "COCO", linha: 1, coluna: 6, direcao: "baixo", cor: "#8d6e63" },
+    { emoji: "🍇", palavra: "UVA", linha: 1, coluna: 8, direcao: "baixo", cor: "#8e44ad" },
+    { emoji: "🥭", palavra: "MANGA", linha: 7, coluna: 3, direcao: "direita", cor: "#ff9800" }
+];
+
 // Posição do animal atual (começa no 0)
 let indice = 0;
 
@@ -351,6 +363,7 @@ function telaInicial() {
     criarBotaoMenu("Descubra a palavra", iniciarNivel2);
     criarBotaoMenu("Complete as frases", iniciarNivel3);
     criarBotaoMenu("Sopa de letrinhas", iniciarNivel4);
+    criarBotaoMenu("Cruzadinha", iniciarNivel5);
 }
 
 // Cria 1 botão do menu c/ o nome do jogo e a função q começa ele
@@ -1075,6 +1088,92 @@ function proximaSopa() {
 // Fim da Sopa de letrinhas
 function terminarNivel4() {
     terminarPartida(iniciarNivel4);
+}
+
+// Começa a cruzadinha
+function iniciarNivel5() {
+    nivel = 5;
+
+    // Zera o placar
+    pontos = 0;
+    erros = 0;
+    atualizarPlacar();
+
+    tocarMusica();
+
+    // Mostra o botão de voltar ao menu
+    document.getElementById("botao-voltar").hidden = false;
+
+    mostrarCruzadinha();
+}
+
+// Desenha a grade c/ as figuras e a 1ª letra de cada fruta
+function mostrarCruzadinha() {
+    podeResponder = true;
+
+    document.getElementById("animal").textContent = "";
+    document.getElementById("pergunta").textContent = "Complete a cruzadinha das frutas:";
+    document.getElementById("mensagem").textContent = "";
+    document.getElementById("palavra").textContent = "";
+
+    let caixa = document.getElementById("opcoes");
+    caixa.textContent = "";
+
+    // A grade: 10 linhas x 9 colunas de quadrados, td invisível no começo
+    let grade = document.createElement("div");
+    grade.id = "cruzadinha";
+
+    // quadrados[linha][coluna] guarda cada quadrado p/ achar ele dps
+    let quadrados = [];
+    for (let linha = 0; linha < 10; linha++) {
+        quadrados.push([]);
+        for (let coluna = 0; coluna < 9; coluna++) {
+            let quadrado = document.createElement("div");
+            quadrado.className = "quadrado";
+            grade.appendChild(quadrado);
+            quadrados[linha].push(quadrado);
+        }
+    }
+
+    // Passa por cada fruta e acende os quadrados dela
+    for (let item of palavrasCruzadinha) {
+        let linha = item.linha;
+        let coluna = item.coluna;
+
+        // A figura fica no quadrado antes da 1ª letra (à esquerda ou em cima)
+        let figura;
+        if (item.direcao === "direita") {
+            figura = quadrados[linha][coluna - 1];
+        } else {
+            figura = quadrados[linha - 1][coluna];
+        }
+        figura.textContent = item.emoji;
+        figura.className = "quadrado figura-cruzadinha";
+
+        // Anda letra por letra da fruta
+        for (let i = 0; i < item.palavra.length; i++) {
+            let quadrado = quadrados[linha][coluna];
+
+            if (i === 0) {
+                // 1ª letra: já vem escrita e colorida
+                quadrado.textContent = item.palavra[0];
+                quadrado.className = "quadrado letra-dada";
+                quadrado.style.backgroundColor = item.cor;
+            } else if (quadrado.className === "quadrado") {
+                // As outras: casinha vz (se ainda ñ for de outra fruta)
+                quadrado.className = "quadrado casinha";
+            }
+
+            // Vai p/ o próximo quadrado: p/ a direita ou p/ baixo
+            if (item.direcao === "direita") {
+                coluna = coluna + 1;
+            } else {
+                linha = linha + 1;
+            }
+        }
+    }
+
+    caixa.appendChild(grade);
 }
 
 // Letra q tá sendo arrastada (null = nenhuma)

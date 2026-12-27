@@ -182,6 +182,48 @@ button:hover {
     cursor: grabbing;
 }
 
+/* Cruzadinha: grade de 9 colunas do msm tamanho */
+#cruzadinha {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 2px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* Cada quadrado da grade: quadradinho perfeito */
+.quadrado {
+    aspect-ratio: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 1ª letra de cada fruta: colorida c/ letra branca */
+.letra-dada {
+    color: white;
+    border-radius: 4px;
+}
+
+/* Desenho da fruta */
+.figura-cruzadinha {
+    font-size: 20px;
+}
+
+/* Casinha vz da cruzadinha: azul clarinho, menor q a da sopa */
+#cruzadinha .casinha {
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 2px dashed #3498db;
+    border-radius: 4px;
+    background-color: #eaf6ff;
+    font-size: 18px;
+}
+
 /* Msg de acerto ou erro */
 #mensagem {
     font-size: 18px;
